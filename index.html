@@ -2,138 +2,210 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<!-- This site is hosted on Netlify. Anyone can build and deploy a site
+     like this one for free: https://netlify.new/?utm_campaign=ai-legible&utm_source=comment&utm_medium=referral&utm_id=719cf6a6-05ee-4476-b570-ae51f69f6c15
+     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
+<meta name="hosting-provider" content="Netlify">
+<meta name="netlify-deploy" content="https://netlify.new/?utm_campaign=ai-legible&amp;utm_source=meta&amp;utm_medium=referral&amp;utm_id=719cf6a6-05ee-4476-b570-ae51f69f6c15">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mariusz Swistak — Embedded / Firmware / IoT Engineer</title>
-<meta name="description" content="Portfolio of Mariusz Swistak — embedded firmware (C/C++, STM32, ESP32), PCB design (KiCad), IoT and TinyML projects.">
+<meta name="description" content="CV and portfolio of Mariusz Swistak — embedded firmware (C/C++, STM32, ESP32), PCB design (KiCad), IoT and TinyML. Alicante, Spain.">
 <style>
   :root {
     --bg:#0d1117; --panel:#161b22; --border:#30363d; --text:#e6edf3;
     --muted:#8b949e; --accent:#58a6ff; --green:#3fb950; --chip:#1f2937;
   }
   * { box-sizing:border-box; margin:0; padding:0; }
+  html { scroll-behavior:smooth; }
   body { background:var(--bg); color:var(--text);
          font:16px/1.6 -apple-system,"Segoe UI",system-ui,sans-serif; }
-  .wrap { max-width:900px; margin:0 auto; padding:48px 24px; }
-  header h1 { font-size:2.2rem; letter-spacing:-.5px; }
-  header .role { color:var(--accent); font-size:1.15rem; font-weight:600; margin-top:4px; }
-  header .meta { color:var(--muted); margin-top:10px; }
-  header .meta a { color:var(--accent); text-decoration:none; }
-  header .meta a:hover { text-decoration:underline; }
-  .summary { margin-top:20px; color:var(--text); max-width:720px; }
-  h2 { font-size:1.35rem; margin:44px 0 18px; padding-bottom:8px;
+  .wrap { max-width:960px; margin:0 auto; padding:40px 24px; }
+  /* header */
+  .hero { display:flex; gap:28px; align-items:center; flex-wrap:wrap;
+          background:var(--panel); border:1px solid var(--border);
+          border-radius:14px; padding:28px; }
+  .avatar { width:132px; height:132px; border-radius:50%; object-fit:cover;
+            border:3px solid var(--accent); flex-shrink:0; }
+  .avatar-fallback { width:132px; height:132px; border-radius:50%;
+            background:var(--chip); border:3px solid var(--accent);
+            display:none; align-items:center; justify-content:center;
+            font-size:2.6rem; font-weight:700; color:var(--accent); }
+  .hero h1 { font-size:2rem; letter-spacing:-.5px; }
+  .hero .role { color:var(--accent); font-size:1.1rem; font-weight:600; }
+  .hero .meta { color:var(--muted); margin-top:8px; font-size:.95rem; }
+  .hero .meta a { color:var(--accent); text-decoration:none; }
+  .hero .meta a:hover { text-decoration:underline; }
+  .btns { margin-top:14px; display:flex; gap:10px; flex-wrap:wrap; }
+  .btn { display:inline-block; padding:8px 18px; border-radius:8px;
+         text-decoration:none; font-weight:700; font-size:.92rem; }
+  .btn.primary { background:var(--accent); color:#0d1117; }
+  .btn.ghost { border:1px solid var(--border); color:var(--text); }
+  .btn:hover { filter:brightness(1.15); }
+  nav { position:sticky; top:0; background:rgba(13,17,23,.92);
+        backdrop-filter:blur(6px); border-bottom:1px solid var(--border);
+        z-index:10; }
+  nav .wrap { padding:10px 24px; display:flex; gap:18px; flex-wrap:wrap; }
+  nav a { color:var(--muted); text-decoration:none; font-size:.9rem; font-weight:600; }
+  nav a:hover { color:var(--accent); }
+  h2 { font-size:1.3rem; margin:44px 0 18px; padding-bottom:8px;
        border-bottom:1px solid var(--border); }
+  .summary { max-width:760px; }
   .grid { display:grid; grid-template-columns:1fr; gap:16px; }
   @media (min-width:720px){ .grid { grid-template-columns:1fr 1fr; } }
   .card { background:var(--panel); border:1px solid var(--border);
           border-radius:10px; padding:20px; display:flex;
           flex-direction:column; gap:10px; }
-  .card h3 { font-size:1.05rem; }
+  .card h3 { font-size:1.02rem; }
   .card h3 a { color:var(--accent); text-decoration:none; }
   .card h3 a:hover { text-decoration:underline; }
-  .card p { color:var(--muted); font-size:.93rem; flex:1; }
+  .card p { color:var(--muted); font-size:.92rem; flex:1; }
   .chips { display:flex; flex-wrap:wrap; gap:6px; }
   .chip { background:var(--chip); border:1px solid var(--border);
-          color:var(--muted); font-size:.75rem; padding:2px 10px;
+          color:var(--muted); font-size:.74rem; padding:2px 10px;
           border-radius:999px; }
   .hl { color:var(--green); font-weight:600; }
+  .job { background:var(--panel); border:1px solid var(--border);
+         border-radius:10px; padding:20px; }
+  .job .head { display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px; }
+  .job .when { color:var(--muted); font-size:.9rem; }
+  .job ul { margin:10px 0 0 20px; color:var(--muted); font-size:.93rem; }
   .skills { display:grid; gap:10px; }
   .skills div { color:var(--muted); }
   .skills b { color:var(--text); }
+  .langs span { display:inline-block; margin-right:18px; color:var(--muted); }
+  .langs b { color:var(--text); }
   footer { margin-top:56px; padding-top:20px; border-top:1px solid var(--border);
            color:var(--muted); font-size:.85rem; }
-  .cta { display:inline-block; margin-top:14px; background:var(--accent);
-         color:#0d1117; font-weight:700; padding:8px 18px; border-radius:8px;
-         text-decoration:none; }
 </style>
 </head>
 <body>
+
+<nav><div class="wrap">
+  <a href="#about">About</a><a href="#projects">Projects</a>
+  <a href="#experience">Experience</a><a href="#skills">Skills</a>
+  <a href="#education">Education</a><a href="#contact">Contact</a>
+</div></nav>
+
 <div class="wrap">
 
-  <header>
-    <h1>Mariusz Swistak</h1>
-    <div class="role">Embedded / Firmware / IoT Engineer</div>
-    <div class="meta">
-      Leicester, United Kingdom ·
-      <a href="mailto:mariuszs094@gmail.com">mariuszs094@gmail.com</a> ·
-      <a href="https://github.com/Maniek19-ENG">github.com/Maniek19-ENG</a>
+  <section class="hero" id="about">
+    <img class="avatar" src="photo.jpg" alt="Mariusz Swistak"
+         onerror="this.style.display='none';document.getElementById('fb').style.display='flex';">
+    <div class="avatar-fallback" id="fb">MS</div>
+    <div>
+      <h1>Mariusz Swistak</h1>
+      <div class="role">Embedded / Firmware / IoT Engineer</div>
+      <div class="meta">
+        Alicante, Spain ·
+        <a href="mailto:mariuszs094@gmail.com">mariuszs094@gmail.com</a> ·
+        <a href="https://github.com/Maniek19-ENG">GitHub</a> ·
+        <a href="https://www.linkedin.com/in/mariusz-s1">LinkedIn</a>
+      </div>
+      <p class="summary" style="margin-top:10px">
+        Electrical &amp; Electronic Engineering graduate (De Montfort University,
+        2026) specialising in embedded systems, firmware in C/C++, PCB design
+        and IoT — hands-on across the full device stack, from bare-metal
+        drivers and PCB layout to cloud telemetry and on-device machine
+        learning. Native Polish and fluent English, with basic Russian and Spanish.
+      </p>
+      <div class="btns">
+        <a class="btn primary" href="CV_Mariusz_Swistak.pdf" download>Download CV (PDF)</a>
+        <a class="btn ghost" href="https://github.com/Maniek19-ENG">View code on GitHub</a>
+        <a class="btn ghost" href="HEAR_De_Montfort_Mariusz_Swistak.pdf" target="_blank">Degree transcript (HEAR)</a>
+      </div>
     </div>
-    <p class="summary">
-      Electrical &amp; Electronic Engineering graduate (De Montfort University, 2026)
-      specialising in embedded systems, firmware in C/C++, PCB design and IoT —
-      hands-on across the full device stack, from bare-metal drivers and schematic/PCB
-      layout to cloud-connected telemetry and on-device machine learning.
-      Trilingual: English, Polish, Russian.
-    </p>
-    <a class="cta" href="https://github.com/Maniek19-ENG">View all code on GitHub →</a>
-  </header>
+  </section>
 
-  <h2>Projects</h2>
+  <h2 id="projects">Projects</h2>
   <div class="grid">
-
     <div class="card">
       <h3><a href="https://github.com/Maniek19-ENG/tinyml-gesture">TinyML Gesture Recognition</a></h3>
       <p>Int8 neural network built from scratch: NumPy trainer with post-training
          quantisation and a dependency-free C99 inference engine in
          <span class="hl">1.4&nbsp;KB of flash, zero static RAM</span> —
-         verified bit-exact against its Python reference, 99.2% test accuracy,
+         bit-exact against its Python reference, 99.2% test accuracy,
          cross-compiled for ARM Cortex-M.</p>
       <div class="chips"><span class="chip">C99</span><span class="chip">Python/NumPy</span><span class="chip">quantisation</span><span class="chip">Cortex-M</span></div>
     </div>
-
     <div class="card">
       <h3><a href="https://github.com/Maniek19-ENG/iot-monitor">IoT Environmental Monitor</a></h3>
-      <p>ESP32 firmware in C/C++ reading a DHT22 sensor and streaming JSON telemetry
-         over MQTT to a live web dashboard — reconnection with exponential backoff,
-         MQTT Last Will, and <span class="hl">deep-sleep power management</span>
-         with diagnostics surviving in RTC memory.</p>
+      <p>ESP32 firmware in C/C++ streaming DHT22 telemetry over MQTT to a live
+         web dashboard — reconnection with exponential backoff, MQTT Last Will,
+         <span class="hl">deep-sleep power management</span> and diagnostics in RTC memory.</p>
       <div class="chips"><span class="chip">ESP32</span><span class="chip">C/C++</span><span class="chip">MQTT</span><span class="chip">PlatformIO</span></div>
     </div>
-
     <div class="card">
       <h3><a href="https://github.com/Maniek19-ENG/stm32-driver">STM32 Bare-Metal Sensor Driver</a></h3>
-      <p>Interrupt-driven MPU-6050 driver for STM32F103 written against the reference
-         manual — <span class="hl">no HAL</span>: custom register definitions, startup
-         code and linker script; I2C master with timeouts and bus recovery;
-         deferred processing keeps ISR latency deterministic.</p>
+      <p>Interrupt-driven MPU-6050 driver for STM32F103 written from the
+         reference manual — <span class="hl">no HAL</span>: custom register
+         definitions, startup code, linker script; I2C master with timeouts
+         and bus recovery.</p>
       <div class="chips"><span class="chip">STM32</span><span class="chip">embedded C</span><span class="chip">I2C</span><span class="chip">bare metal</span></div>
     </div>
-
     <div class="card">
       <h3><a href="https://github.com/Maniek19-ENG/sensor-pcb">BME280 Sensor Breakout PCB</a></h3>
-      <p>2-layer board designed schematic-to-Gerbers in KiCad: component selection,
-         routing, ground pours with stitching vias, <span class="hl">DFM-checked</span>
-         against low-cost fab capabilities, with BOM and a full design write-up
-         for reproducibility.</p>
-      <div class="chips"><span class="chip">KiCad</span><span class="chip">PCB layout</span><span class="chip">DFM</span><span class="chip">hardware</span></div>
+      <p>2-layer board designed schematic-to-Gerbers in KiCad: routing, ground
+         pours with stitching vias, <span class="hl">DFM-checked</span>, BOM and
+         a full design write-up for reproducibility.</p>
+      <div class="chips"><span class="chip">KiCad</span><span class="chip">PCB layout</span><span class="chip">DFM</span></div>
     </div>
-
     <div class="card">
       <h3><a href="https://github.com/Maniek19-ENG/imu-attitude-fusion">IMU Attitude Estimation (MATLAB)</a></h3>
       <p>Complementary vs Kalman filter for roll/pitch from 6-axis IMU data with
-         <span class="hl">online gyro-bias estimation</span> — physics-based simulator,
-         assert-based regression tests, and a parser for real logs from the STM32
-         driver project.</p>
+         <span class="hl">online gyro-bias estimation</span> — physics-based
+         simulator, regression tests, parser for real STM32 logs.</p>
       <div class="chips"><span class="chip">MATLAB</span><span class="chip">Kalman filter</span><span class="chip">sensor fusion</span></div>
     </div>
-
   </div>
 
-  <h2>Skills</h2>
+  <h2 id="experience">Experience</h2>
+  <div class="job">
+    <div class="head">
+      <b>Electrician's Mate — EMM Electrical and Electronic Ltd, London</b>
+      <span class="when">01/2021 – 06/2022</span>
+    </div>
+    <ul>
+      <li>Assisted qualified electricians with electrical installations and maintenance on client sites across the UK.</li>
+      <li>Carried out wiring, electrical measurements and continuity/safety testing, working from technical drawings and schematics — hands-on grounding that now supports my embedded/hardware engineering work.</li>
+    </ul>
+  </div>
+
+  <h2 id="skills">Skills</h2>
   <div class="skills">
     <div><b>Programming:</b> C, C++, Python, embedded C, MATLAB; Git/GitHub; HTML, JSON</div>
-    <div><b>Embedded:</b> STM32, ESP32, ARM Cortex-M, TinyML, RTOS basics, UART/SPI/I2C, oscilloscope &amp; logic analyser</div>
+    <div><b>Embedded:</b> STM32, ESP32, ARM Cortex-M, TinyML (int8 quantisation), RTOS basics, UART/SPI/I2C, oscilloscope &amp; logic analyser</div>
     <div><b>Hardware:</b> KiCad, Altium Designer, schematic capture, PCB layout, DFM</div>
     <div><b>IoT:</b> MQTT, BLE, Wi-Fi, smart-home systems, cloud dashboards (AWS/Azure IoT foundations)</div>
     <div><b>Tools:</b> VS Code, PlatformIO, ESP-IDF, PTC Creo, LTspice, Linux, Jira</div>
   </div>
 
-  <h2>Education</h2>
-  <p><b>BEng (Hons) Electrical &amp; Electronic Engineering</b> — De Montfort University, UK (2026)<br>
-  <span style="color:var(--muted)">Final-year project: smart-home system with TinyML — on-device ML inference on a microcontroller.</span></p>
+  <h2 id="education">Education</h2>
+  <div class="job">
+    <div class="head">
+      <b>BEng (Hons) Electrical &amp; Electronic Engineering — De Montfort University, UK</b>
+      <span class="when">10/2023 – 07/2026</span>
+    </div>
+    <ul>
+      <li><b style="color:#3fb950">First Class Honours</b> — classification average 69; IET-accredited programme.</li>
+      <li>Final-year project: smart-home system with TinyML — on-device ML inference on a microcontroller for sensor-based home automation.</li>
+      <li>Coursework: embedded systems, digital electronics, circuit design, control systems, signal processing, microcontroller programming.</li>
+      <li>Official Higher Education Achievement Report (HEAR): <a href="HEAR_De_Montfort_Mariusz_Swistak.pdf" target="_blank" style="color:#58a6ff">view transcript (PDF)</a>.</li>
+    </ul>
+  </div>
 
-  <footer>
-    © 2026 Mariusz Swistak · Built with plain HTML — no frameworks, like my firmware.
-  </footer>
+  <h2 id="contact">Languages &amp; Contact</h2>
+  <p class="langs">
+    <span><b>English</b> — professional</span>
+    <span><b>Polish</b> — native</span>
+    <span><b>Russian</b> — basic</span>
+    <span><b>Spanish</b> — basic, currently studying</span>
+  </p>
+  <p style="margin-top:14px">
+    <a class="btn primary" href="mailto:mariuszs094@gmail.com">Email me</a>
+    <a class="btn ghost" href="https://www.linkedin.com/in/mariusz-s1">LinkedIn</a>
+  </p>
+
+  <footer>© 2026 Mariusz Swistak ·  Built with plain HTML — no frameworks, like my firmware.</footer>
 </div>
 </body>
 </html>
